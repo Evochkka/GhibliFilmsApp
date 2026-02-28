@@ -1,0 +1,14 @@
+package com.example.ghiblifilmsapp.data.remote
+
+import com.example.ghiblifilmsapp.data.dto.FilmDto
+import retrofit2.http.GET
+import retrofit2.http.Path
+
+interface GhibliApi {
+
+    @GET("films")
+    suspend fun getFilms(): List<FilmDto>
+
+    @GET("films/{id}")
+    suspend fun getFilm(@Path("id") id: String): FilmDto
+}
